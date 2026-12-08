@@ -1,0 +1,6 @@
+Showtime booking code: {{ code }}
+This code expires in 10 minutes.
+
+{{ show.movie.title }} | {{ show.screen.theater.name }} | {{ show.screen.name }}
+{{ show.date|date:"j M Y" }} at {{ show.start_time|time:"g:i A" }} IST | Seats {{ seats }}
+If you didn't request this, you can ignore this email.

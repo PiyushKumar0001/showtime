@@ -1,0 +1,41 @@
+{% extends 'tickets/base.html' %}{% block title %}Movies{% endblock %}{% block content %}
+{% if feature and not q and not genre %}
+<section class="hero" aria-label="Featured film">
+  <img src="{{ feature.art_url }}" alt="">
+  <div class="hero-shade">
+  </div>
+  <div class="hero-copy">
+    <div class="art-label">
+      <i></i> Featured film
+    </div>
+    <h1>{% if feature.artwork == 'nightline' %}The Night<br><em>Line.</em>{% else %}{{ feature.title }}{% endif %}</h1>
+    <p>{{ feature.genre }} <b>·</b> {{ feature.language }} <b>·</b> {{ feature.duration }} min</p><a class="btn" href="{% url 'movie_detail' feature.pk %}">View showtimes <span>↗</span></a>
+  </div>
+</section>
+{% endif %}
+<section class="programme">
+  <div class="section-head">
+    <h2>Now showing<span>.</span></h2>
+    <form class="filter" role="search">
+      <label class="sr" for="q">Movie or language</label><input id="q" type="search" name="q" value="{{ q }}" placeholder="Movie or language"><label class="sr" for="genre">Genre</label><select id="genre" name="genre"><option value="">All genres</option>{% for value in genres %}<option {% if value == genre %}selected{% endif %}>{{ value }}</option>{% endfor %}</select><button aria-label="Search movies">Search</button>
+    </form>
+  </div>
+  {% if q or genre %}<p class="muted">{{ movies|length }} result{{ movies|length|pluralize }} &nbsp; <a href="{% url 'home' %}">Clear filters</a></p>{% endif %}
+  <div class="film-grid">
+    {% for movie in movies %}<a class="film" href="{% url 'movie_detail' movie.pk %}">
+    <div class="poster {{ movie.artwork }}">
+      <img src="{{ movie.art_url }}" alt="" loading="lazy">
+      <div class="poster-title">
+        {{ movie.title }}
+      </div>
+    </div>
+    <div class="film-meta">
+      <div>
+        <h3>{{ movie.title }}</h3><small>{{ movie.genre }} &nbsp;·&nbsp; {{ movie.language }}</small>
+      </div>
+      <span aria-hidden="true">↗</span>
+    </div>
+    </a>{% empty %}<p class="empty">No screenings match. Try another film or check back for new dates.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

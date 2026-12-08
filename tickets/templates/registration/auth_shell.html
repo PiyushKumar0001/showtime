@@ -1,0 +1,19 @@
+{% extends 'tickets/base.html' %}{% block content %}
+{% block auth_intro %}{% endblock %}
+<div class="auth-layout">
+  <aside class="cinema-art" aria-label="Featured film, The Night Line">
+    <div class="art-label">
+      <i></i> Featured film
+    </div>
+    <div class="art-caption">
+      <span class="frame-label">THRILLER &nbsp; / &nbsp; HINDI</span><h2>The Night<br><em>Line.</em></h2><span class="film-detail">118 MIN <b></b> IN THEATRES</span>
+    </div>
+  </aside>
+  <section class="auth-form">
+    <div class="ticket-glyph" aria-hidden="true">
+      ✳
+    </div>
+    {% block auth_form %}{% endblock %}
+  </section>
+</div>
+{% endblock %}

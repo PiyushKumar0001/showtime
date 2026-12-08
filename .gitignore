@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3*
+media/
+staticfiles/
+.local-mail/
+backups/
+.idea/
+.DS_Store

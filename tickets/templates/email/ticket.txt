@@ -1,0 +1,10 @@
+Your Showtime tickets are attached.
+
+Film: {{ show.movie.title }}
+Cinema: {{ show.screen.theater.name }}, {{ show.screen.theater.city }}
+Screen: {{ show.screen.name }}
+Show: {{ show.date|date:"j M Y" }}, {{ show.start_time|time:"g:i A" }} IST
+Seats: {{ seats }}
+Booking reference: {{ booking.booking_id }}
+
+You can also download your PDF from My bookings.

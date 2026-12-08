@@ -1,0 +1,6 @@
+{% extends 'tickets/base.html' %}{% block title %}{{ theater.name }}{% endblock %}{% block content %}
+<a class="back" href="{% url 'cinemas' %}">← Cinemas</a>
+<section class="page-head">
+  <p class="eyebrow">{{ theater.city }}</p><h1>{{ theater.name }}<span>.</span></h1><p>{{ theater.address }}, {{ theater.pincode }}</p>
+</section>
+{% include 'tickets/show_list.html' %}{% endblock %}

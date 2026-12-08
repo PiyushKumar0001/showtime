@@ -1,0 +1,26 @@
+{% extends 'tickets/base.html' %}{% block title %}Booking details{% endblock %}{% block content %}
+<a class="back" href="{% url 'user_bookings' %}">← My bookings</a>
+<div class="checkout-layout">
+  <section class="plain-panel inline">
+    <p class="eyebrow">{{ booking.get_status_display }}</p>
+    {% if booking.status == 'confirmed' %}<h1>You’re<br><em>booked.</em></h1><p>{% if booking.ticket_emailed_at %}Tickets sent to <strong>{{ booking.email|default:booking.user.email }}</strong>.{% else %}Your tickets are ready to download.{% endif %}</p><a class="btn" href="{% url 'booking_pdf' booking.booking_id %}">Download tickets ↓</a>
+    <form class="minor-form" method="post" action="{% url 'email_ticket' booking.booking_id %}">
+      {% csrf_token %}<button class="text-btn">Email my tickets</button>
+    </form>
+    {% else %}<h1>Booking {{ booking.get_status_display|lower }}<span>.</span></h1><p>This booking has no active tickets.</p><a class="btn" href="{% url 'home' %}">Browse movies ↗</a>{% endif %}
+    <p class="ref">Booking reference<br>{{ booking.booking_id }}</p>
+    {% if can_cancel %}
+    <details class="cancel">
+      <summary>
+        Cancel this booking
+      </summary>
+      <p>All seats on this booking will be released.</p>
+      <form method="post" action="{% url 'cancel_booking' booking.booking_id %}">
+        {% csrf_token %}<button class="danger-btn">Confirm cancellation</button>
+      </form>
+    </details>
+    {% endif %}
+  </section>
+  {% include 'tickets/stub.html' %}
+</div>
+{% endblock %}

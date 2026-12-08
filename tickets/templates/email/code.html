@@ -1,0 +1,5 @@
+{% extends 'email/base.html' %}{% block title %}Your booking code.{% endblock %}{% block content %}<p>Use this six-digit code to confirm your seats.</p>
+<div style="background:#d4ff3f;color:#17171a;font-size:34px;letter-spacing:8px;font-weight:bold;padding:14px 20px">
+  {{ code }}
+</div>
+<p>This code expires in 10 minutes. If you didn’t request it, you can ignore this email.</p>{% endblock %}

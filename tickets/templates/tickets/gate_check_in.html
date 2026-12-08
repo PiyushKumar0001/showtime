@@ -1,0 +1,36 @@
+{% extends 'tickets/base.html' %}
+{% block title %}Theatre check-in{% endblock %}
+{% block content %}
+<section class="plain-panel">
+  <p class="eyebrow">Theatre entrance · Seat {{ ticket.seat.row }}{{ ticket.seat.number }}</p>
+  {% if state == 'admitted' %}
+    <h1>Entry confirmed<span>.</span></h1>
+    <p>Admit one guest. Checked in at {{ ticket.checked_in_at|date:"g:i:s A" }} IST.</p>
+  {% elif state == 'used' %}
+    <h1>Already checked in<span>.</span></h1>
+    <p>This ticket was used on {{ ticket.checked_in_at|date:"j M Y" }} at {{ ticket.checked_in_at|date:"g:i:s A" }} IST. Entry has already been recorded.</p>
+  {% elif state == 'invalid' %}
+    <h1>Booking inactive<span>.</span></h1>
+    <p>This booking has no valid admission.</p>
+  {% elif state == 'early' %}
+    <h1>Different show date<span>.</span></h1>
+    <p>Admission opens on {{ show.date|date:"j M Y" }}.</p>
+  {% elif state == 'ended' %}
+    <h1>Screening ended<span>.</span></h1>
+    <p>Admission for this screening is closed.</p>
+  {% else %}
+    <h1>Ready for entry<span>.</span></h1>
+    <p>Check the cinema, screen and seat before admitting the guest.</p>
+  {% endif %}
+  <h2>{{ show.movie.title }}</h2>
+  <p>{{ show.screen.theater.name }} · {{ show.screen.theater.city }}<br>
+     {{ show.screen.name }} · Seat <strong>{{ ticket.seat.row }}{{ ticket.seat.number }}</strong><br>
+     {{ show.date|date:"D, j M Y" }} · {{ show.start_time|time:"g:i A" }} IST</p>
+  {% if state == 'ready' %}
+    <form method="post">{% csrf_token %}
+      <button class="btn wide">Confirm entry <span>↗</span></button>
+    </form>
+  {% endif %}
+  <p class="ref">Ticket reference<br>{{ ticket.ticket_id }}</p>
+</section>
+{% endblock %}

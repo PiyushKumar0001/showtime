@@ -1,0 +1,33 @@
+{% extends 'tickets/base.html' %}{% block title %}Choose seats{% endblock %}{% block content %}
+<a class="back" href="{% url 'movie_detail' show.movie_id %}">← Showtimes</a>
+<section class="page-head">
+  <h1>Choose your seats<span>.</span></h1><p>{{ show.movie.title }} &nbsp;·&nbsp; {{ show.screen.theater.name }} &nbsp;·&nbsp; {{ show.date|date:"D, j M" }} at {{ show.start_time|time:"g:i A" }}</p>
+</section>
+<form class="checkout-layout" method="post" data-seat-form data-price="{{ show.price }}">
+  {% csrf_token %}
+  <section class="map-panel">
+    <div class="screen-sign">
+      SCREEN
+    </div>
+    <div class="map-scroll">
+      <div class="seat-map">
+        {% regroup seats by row as rows %}{% for row in rows %}
+        <div class="seat-row">
+          <span>{{ row.grouper }}</span>{% for seat in row.list %}<label class="seat"><input type="checkbox" name="seats" value="{{ seat.pk }}" data-seat="{{ seat.row }}{{ seat.number }}" aria-label="Seat {{ seat.row }}{{ seat.number }}" {% if seat.pk not in available %}disabled{% endif %}><span>{{ seat.number }}</span></label>{% endfor %}
+        </div>
+        {% empty %}<p class="empty">This screen has no seats on sale.</p>{% endfor %}
+      </div>
+    </div>
+    <div class="legend">
+      <span><i></i>Available</span><span><i></i>Selected</span><span><i></i>Unavailable</span>
+    </div>
+  </section>
+  <aside class="stub">
+    <p class="eyebrow">Booking summary</p><h2>{{ show.movie.title }}</h2><p>{{ show.screen.theater.city }} · {{ show.screen.name }}</p><hr>
+    <dl>
+      <dt>Per seat</dt><dd>₹{{ show.price }}</dd><dt>Seats</dt><dd data-selected>Choose seats</dd><dt>Total</dt><dd class="total" data-total>₹0</dd>
+    </dl>
+    <hr><p class="fine">Choose up to 8 seats. Seats are confirmed when your email code is accepted.</p><p role="status" class="field-error" data-seat-status></p><button class="btn wide" {% if not available %}disabled{% endif %}>Send booking code <span>↗</span></button>
+  </aside>
+</form>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'tickets/base.html' %}{% block title %}My bookings{% endblock %}{% block content %}
+<section class="page-head">
+  <h1>My bookings<span>.</span></h1><p>Your reservations and digital tickets.</p>
+</section>
+<div class="booking-list">
+  {% for b in bookings %}<a class="booking-row" href="{% url 'booking_detail' b.booking_id %}"><img src="{{ b.show.movie.art_url }}" alt="">
+  <div>
+    <small class="eyebrow">{{ b.get_status_display }}</small><h2>{{ b.show.movie.title }}</h2><p>{{ b.show.screen.theater.name }} · {{ b.show.date|date:"j M Y" }} · {{ b.show.start_time|time:"g:i A" }}</p>
+  </div>
+  <span>↗</span></a>
+  {% empty %}
+  <div class="empty">
+    <h2>No bookings yet.</h2><p>Your first ticket will appear here.</p><a class="btn" href="{% url 'home' %}">Explore movies ↗</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+[Unit]
+Description=Showtime Django application
+After=network.target
+
+[Service]
+User=showtime
+Group=showtime
+WorkingDirectory=/srv/showtime/app
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/srv/showtime/app/.venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8010 --timeout 45 --access-logfile - bookmyshow.wsgi:application
+Restart=on-failure
+RestartSec=3
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/showtime /srv/showtime/media
+
+[Install]
+WantedBy=multi-user.target

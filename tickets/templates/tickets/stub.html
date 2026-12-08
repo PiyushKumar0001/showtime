@@ -1,0 +1,3 @@
+<aside class="stub"><p class="eyebrow">Booking details</p><h2>{{ booking.show.movie.title }}</h2><p>{{ booking.show.screen.theater.name }} · {{ booking.show.screen.theater.city }}</p><hr><dl>
+<dt>Screen</dt><dd>{{ booking.show.screen.name }}</dd><dt>Date</dt><dd>{{ booking.show.date|date:"D, j M Y" }}</dd><dt>Time</dt><dd>{{ booking.show.start_time|time:"g:i A" }} IST</dd>
+<dt>Seats</dt><dd>{% for seat in booking.seats.all %}{{ seat.row }}{{ seat.number }}{% if not forloop.last %}, {% endif %}{% endfor %}</dd><dt>Ticket value</dt><dd class="total">₹{{ booking.total_amount }}</dd></dl></aside>

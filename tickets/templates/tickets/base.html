@@ -1,0 +1,51 @@
+{% load static %}<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#141418"><title>{% block title %}Movies{% endblock %} · Showtime</title>
+    <link rel="icon" href="{% static 'showtime/mark.svg' %}" type="image/svg+xml">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}"><script defer src="{% static 'showtime/app.js' %}"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="shell top-inner">
+        <a class="brand" href="{% url 'home' %}" aria-label="Showtime home"><img src="{% static 'showtime/mark.svg' %}" alt="">Showtime<span>.</span></a>
+        {% if user.is_authenticated %}
+        <nav class="primary" aria-label="Primary">
+          <a {% if section == 'home' %}aria-current="page"{% endif %} href="{% url 'home' %}">Movies</a><a {% if section == 'cinemas' %}aria-current="page"{% endif %} href="{% url 'cinemas' %}">Cinemas</a><a {% if section == 'bookings' %}aria-current="page"{% endif %} href="{% url 'user_bookings' %}">My bookings</a>
+        </nav>
+        <details class="account">
+          <summary aria-label="Account menu">
+            <span class="avatar">{{ user.username|first|upper }}</span><span class="username">{{ user.username }}</span><span aria-hidden="true">⌄</span>
+          </summary>
+          <div class="menu">
+            <a href="{% url 'account_email' %}">Ticket email</a>{% if user.is_staff %}<a href="{% url 'admin:index' %}">Admin panel ↗</a>{% endif %}
+            <form method="post" action="{% url 'logout' %}">
+              {% csrf_token %}<button>Log out</button>
+            </form>
+          </div>
+        </details>
+        {% else %}
+        <div class="anon-nav">
+          {% block auth_nav %}New to Showtime? <a href="{% url 'signup' %}?next={{ next|urlencode }}">Create account ↗</a>{% endblock %}
+        </div>
+        {% endif %}
+      </div>
+    </header>
+    <main id="main" class="shell">
+      {% for message in messages %}
+      <div role="status" class="notice {{ message.tags }}">
+        {{ message }}
+      </div>
+      {% endfor %}{% block content %}{% endblock %}
+    </main>
+    <footer class="shell">
+      <div class="footer-brand">
+        <strong>Showtime<span class="lime">.</span></strong>
+        <small>Movie tickets{% if user.is_authenticated %} &nbsp; / &nbsp; All times in IST{% endif %}</small>
+      </div>
+      {% include 'tickets/creator_credit.html' %}
+    </footer>
+  </body>
+</html>

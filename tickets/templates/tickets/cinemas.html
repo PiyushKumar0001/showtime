@@ -1,0 +1,8 @@
+{% extends 'tickets/base.html' %}{% block title %}Cinemas{% endblock %}{% block content %}
+<section class="page-head">
+  <h1>Cinemas<span>.</span></h1><p>Find a screen near you.</p>
+</section>
+<div class="venue-grid">
+  {% for theater in theaters %}<a class="venue" href="{% url 'cinema' theater.pk %}"><span class="eyebrow">{{ theater.city }}</span><h2>{{ theater.name }}</h2><p>{{ theater.address }}</p><span class="venue-link">View screenings ↗</span></a>{% empty %}<p class="empty">No cinemas listed yet.</p>{% endfor %}
+</div>
+{% endblock %}

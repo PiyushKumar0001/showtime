@@ -1,0 +1,15 @@
+{% extends 'tickets/base.html' %}{% block title %}{{ movie.title }}{% endblock %}{% block content %}
+<a class="back" href="{% url 'home' %}">← Movies</a>
+<div class="film-detail-head">
+  <img src="{{ movie.art_url }}" alt="">
+  <div>
+    <p class="eyebrow">{{ movie.genre }} / {{ movie.language }}</p><h1>{{ movie.title }}<span>.</span></h1><p>{{ movie.description }}</p><small>{{ movie.duration }} min &nbsp; · &nbsp; Released {{ movie.release_date|date:"Y" }}</small>
+  </div>
+</div>
+<section class="programme">
+  <div class="section-head">
+    <h2>Showtimes<span>.</span></h2>{% if theater %}<span>{{ theater.name }}</span>{% endif %}
+  </div>
+  {% include 'tickets/show_list.html' %}
+</section>
+{% endblock %}

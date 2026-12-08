@@ -1,0 +1,11 @@
+{% extends 'registration/auth_shell.html' %}{% block title %}Log in{% endblock %}
+{% block auth_intro %}{% include 'tickets/creator_credit.html' %}{% endblock %}
+{% block auth_form %}<h1>Welcome<br><em>back.</em></h1><p>Log in to find your film and book your seats.</p>
+<form method="post">
+  {% csrf_token %}<input type="hidden" name="next" value="{{ next }}">{% include 'registration/fields.html' %}
+  <a class="forgot" href="{% url 'password_reset' %}">Forgot password?</a><button class="btn wide">Log in <span>↗</span></button>
+</form>
+<div class="auth-bottom">
+  New to Showtime? <a href="{% url 'signup' %}?next={{ next|urlencode }}">Create an account</a>
+</div>
+{% endblock %}

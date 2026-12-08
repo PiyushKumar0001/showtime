@@ -1,0 +1,12 @@
+{% extends 'registration/auth_shell.html' %}{% block title %}Create account{% endblock %}
+{% block auth_intro %}{% include 'tickets/creator_credit.html' %}{% endblock %}
+{% block auth_nav %}Already a member? <a href="{% url 'login' %}?next={{ next|urlencode }}">Log in ↗</a>{% endblock %}
+{% block auth_form %}<h1>Create an<br><em>account.</em></h1><p>Your booking codes and tickets go to this email.</p>
+<form method="post">
+  {% csrf_token %}<input type="hidden" name="next" value="{{ next }}">{% include 'registration/fields.html' %}
+  <small class="hint">Use at least 8 characters for your password.</small><button class="btn wide">Create account <span>↗</span></button>
+</form>
+<div class="auth-bottom">
+  Already a member? <a href="{% url 'login' %}?next={{ next|urlencode }}">Log in</a>
+</div>
+{% endblock %}

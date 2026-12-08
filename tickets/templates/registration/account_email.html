@@ -1,0 +1,8 @@
+{% extends 'tickets/base.html' %}{% block title %}Ticket email{% endblock %}{% block content %}
+<section class="plain-panel">
+  <h1>Ticket email<span>.</span></h1><p>Your next booking code and tickets will go to this address.</p>
+  <form method="post">
+    {% csrf_token %}{% include 'registration/fields.html' %}<input type="hidden" name="next" value="{{ next }}"><button class="btn">Save email ↗</button>
+  </form>
+</section>
+{% endblock %}

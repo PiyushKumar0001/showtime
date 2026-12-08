@@ -1,0 +1,9 @@
+{% regroup shows by date as dates %}
+{% for day in dates %}
+<section class="day">
+  <h3>{{ day.grouper|date:"D, j M Y" }}</h3>
+  <div class="screenings">
+    {% for show in day.list %}<a class="screening" href="{% url 'select_seats' show.pk %}"><time>{{ show.start_time|time:"g:i A" }}</time><span><strong>{% if movie %}{{ show.screen.theater.name }}{% else %}{{ show.movie.title }}{% endif %}</strong><small>{{ show.screen.theater.city }} · {{ show.screen.name }}</small></span><span class="price">₹{{ show.price|floatformat:0 }} ↗</span></a>{% endfor %}
+  </div>
+</section>
+{% empty %}<p class="empty">No upcoming screenings are scheduled here.</p>{% endfor %}
